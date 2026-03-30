@@ -22,8 +22,8 @@ class UserProfile(Base):
     user_id = Column(Integer, ForeignKey("users.id"))
     gender = Column(String)
     age = Column(Integer)
-    weight = Column(Float) # в кг
-    height = Column(Float) # в см
+    weight = Column(Float) 
+    height = Column(Float) 
     
     owner = relationship("User", back_populates="profile")
 
