@@ -36,3 +36,8 @@ class UserResponse(BaseModel):
     
     class Config:
         from_attributes = True # Дозволяє конвертувати об'єкти SQLAlchemy у JSON
+
+# Схема для токена авторизації
+class Token(BaseModel):
+    access_token: str
+    token_type: str
