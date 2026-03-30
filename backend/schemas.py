@@ -18,3 +18,21 @@ class WorkoutLogCreate(BaseModel):
 class WorkoutLogResponse(BaseModel):
     status: str
     calories_burned: float
+
+# Схема для реєстрації нового користувача (включає дані профілю)
+class UserRegister(BaseModel):
+    email: str
+    password: str
+    gender: str
+    age: int
+    weight: float
+    height: float
+
+# Схема для відповіді (що сервер повертає після реєстрації)
+class UserResponse(BaseModel):
+    id: int
+    email: str
+    role: str
+    
+    class Config:
+        from_attributes = True # Дозволяє конвертувати об'єкти SQLAlchemy у JSON
